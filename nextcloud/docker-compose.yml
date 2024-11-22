@@ -45,6 +45,7 @@ services:
       - config:/var/www/html/config
       - data:/var/www/data
       - ./phpfpm-accesslog-format.conf:/usr/local/etc/php-fpm.d/zz-logformat.conf
+      - ./phpfpm-tweak-pm.conf:/usr/local/etc/php-fpm.d/zz-pmtweak.conf
     environment:
       - REDIS_HOST=ncredis
       - TRUSTED_PROXIES=192.168.0.0/16 172.16.0.0/12
