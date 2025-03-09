@@ -9,3 +9,6 @@
 
 # traefik
 traefik/acme.json
+
+# certificates
+proxy_ca_root.crt
