@@ -24,11 +24,11 @@ services:
     restart: unless-stopped
 
   mariadb:
-    image: mariadb:11.5
+    image: mariadb:11.8
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
-    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW --innodb-read-only-compressed=OFF
+    command: --transaction-isolation=READ-COMMITTED --binlog-format=ROW --innodb-read-only-compressed=OFF --innodb-log-file-size=256M
     volumes:
       - db:/var/lib/mysql
     env_file:
@@ -36,7 +36,7 @@ services:
         required: false
 
   ncapp:
-    image: nextcloud:30-fpm-alpine
+    image: nextcloud:35-fpm-alpine
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
@@ -56,7 +56,7 @@ services:
       - mariadb
 
   ncweb:
-    image: caddy:2.8
+    image: caddy:2.11
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
