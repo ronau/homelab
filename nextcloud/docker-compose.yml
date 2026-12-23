@@ -20,7 +20,7 @@ networks:
 
 services:
   ncredis:
-    image: redis:alpine
+    image: redis:8-alpine
     restart: unless-stopped
 
   mariadb:
