@@ -12,7 +12,7 @@ networks:
 
 services:
   n8n:
-    image: docker.n8n.io/n8nio/n8n
+    image: docker.n8n.io/n8nio/n8n:2.50.19
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
