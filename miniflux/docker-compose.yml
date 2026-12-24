@@ -9,7 +9,7 @@ networks:
 
 services:
   miniflux:
-    image: miniflux/miniflux:latest
+    image: miniflux/miniflux:2.3.6
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
